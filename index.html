@@ -2,272 +2,313 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Calculadora de Rentabilidade · Mercado Livre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
+/* ══════════ TOKENS ══════════ */
 :root {
-  --yellow:       #FFE600;
-  --yellow-hover: #F0D900;
-  --blue:         #1A1F70;
-  --blue-mid:     #2D3480;
-  --blue-light:   #3D4598;
-  --surface:      #F0F1FA;
-  --card-bg:      #FFFFFF;
-  --border:       #E2E4F0;
-  --success:      #00A650;
-  --success-bg:   #E6F8EE;
-  --danger:       #D93025;
-  --danger-bg:    #FFF0EE;
-  --warn:         #F59E0B;
-  --text-1:       #0F1235;
-  --text-2:       #4B5068;
-  --text-3:       #8E93B0;
-  --radius-lg:    14px;
-  --radius-md:    10px;
-  --radius-sm:    6px;
-  --shadow-sm:    0 1px 4px rgba(26,31,112,.06), 0 2px 10px rgba(26,31,112,.08);
-  --shadow-md:    0 4px 24px rgba(26,31,112,.14);
-  --shadow-xl:    0 8px 48px rgba(26,31,112,.22);
-  --mono:         'JetBrains Mono', 'Courier New', monospace;
+  --yellow:      #FFE600;
+  --yellow-h:    #F0D900;
+  --blue:        #1A1F70;
+  --blue-mid:    #2D3480;
+  --blue-light:  #3D4598;
+  --surface:     #F0F1FA;
+  --card:        #FFFFFF;
+  --border:      #E2E4F0;
+  --success:     #00A650;
+  --success-bg:  #E6F8EE;
+  --danger:      #D93025;
+  --danger-bg:   #FFF0EE;
+  --warn:        #F59E0B;
+  --t1:          #0F1235;
+  --t2:          #4B5068;
+  --t3:          #8E93B0;
+  --r-lg: 14px; --r-md: 10px; --r-sm: 6px;
+  --sh-sm: 0 1px 4px rgba(26,31,112,.06), 0 2px 10px rgba(26,31,112,.08);
+  --sh-md: 0 4px 24px rgba(26,31,112,.14);
+  --sh-xl: 0 8px 48px rgba(26,31,112,.22);
+  --mono: 'JetBrains Mono','Courier New',monospace;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); color: var(--text-1); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--surface);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-/* ── HEADER ── */
-.header { background: var(--blue); position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--yellow); }
-.header-inner { max-width: 1600px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 13px; }
-.header-logo { width: 36px; height: 36px; background: var(--yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
-.header-copy h1 { color: #fff; font-size: .93rem; font-weight: 700; letter-spacing: -.02em; }
-.header-copy p  { color: rgba(255,255,255,.45); font-size: .7rem; margin-top: 1px; }
-.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.header-badge { background: rgba(255,230,0,.12); border: 1px solid rgba(255,230,0,.25); color: var(--yellow); font-size: .65rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; letter-spacing: .05em; text-transform: uppercase; }
-.btn-settings { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff; border-radius: var(--radius-sm); padding: 7px 14px; font-size: .78rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px; transition: background .15s; font-family: 'Inter', sans-serif; }
-.btn-settings:hover { background: rgba(255,255,255,.18); }
+/* ══════════ HEADER ══════════ */
+.header{background:var(--blue);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--yellow)}
+.header-inner{max-width:1700px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.header-logo{width:32px;height:32px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.header-copy h1{color:#fff;font-size:.86rem;font-weight:700;letter-spacing:-.02em}
+.header-copy p{color:rgba(255,255,255,.4);font-size:.65rem;margin-top:1px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.header-badge{background:rgba(255,230,0,.12);border:1px solid rgba(255,230,0,.25);color:var(--yellow);font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:480px){.header-badge{display:none}}
+.btn-settings{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:var(--r-sm);padding:6px 11px;font-size:.73rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s;font-family:'Inter',sans-serif;white-space:nowrap}
+.btn-settings:hover{background:rgba(255,255,255,.18)}
 
-/* ── LAYOUT: left fixed, right flexible ── */
-.app {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 22px 24px 52px;
-  display: grid;
-  grid-template-columns: 370px 1fr;
-  grid-template-rows: auto;
-  gap: 22px;
-  align-items: start;
-}
+/* ══════════ LAYOUT — Desktop 3 cols ══════════ */
+.app{max-width:1700px;margin:0 auto;padding:18px 20px 52px;display:grid;grid-template-columns:350px 1fr 268px;gap:18px;align-items:start}
+.panel-left{grid-column:1;grid-row:1/3;position:sticky;top:66px}
+.panel-center-top{grid-column:2;grid-row:1}
+.panel-right{grid-column:3;grid-row:1/3;position:sticky;top:66px}
+.panel-bottom{grid-column:2;grid-row:2}
 
-/* Left panel: form card only, sticky */
-.panel-left {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  position: sticky;
-  top: calc(36px + 3px + 24px); /* header height approx */
+/* ══ 2-col tablet ══ */
+@media(max-width:1120px){
+  .app{grid-template-columns:320px 1fr;gap:16px}
+  .panel-left{grid-column:1;grid-row:1/3}
+  .panel-center-top{grid-column:2;grid-row:1}
+  .panel-bottom{grid-column:2;grid-row:2}
+  .panel-right{grid-column:1/3;grid-row:3;position:static}
 }
 
-/* Right panel top: results */
-.panel-right-top { grid-column: 2; grid-row: 1; }
-
-/* Right panel bottom: comparison */
-.panel-right-bottom { grid-column: 2; grid-row: 2; }
-
-@media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
-  .panel-left  { grid-column: 1; grid-row: 1; position: static; }
-  .panel-right-top    { grid-column: 1; grid-row: 2; }
-  .panel-right-bottom { grid-column: 1; grid-row: 3; }
+/* ══ Single column mobile ══ */
+@media(max-width:700px){
+  .app{grid-template-columns:1fr;padding:12px 12px 60px;gap:13px}
+  .panel-left{grid-column:1;grid-row:auto;position:static}
+  .panel-center-top{grid-column:1;grid-row:auto}
+  .panel-right{grid-column:1;grid-row:auto;position:static}
+  .panel-bottom{grid-column:1;grid-row:auto}
 }
 
-/* ── CARD ── */
-.card { background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; border: 1px solid var(--border); }
-.card-head { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%); padding: 13px 17px; display: flex; align-items: center; gap: 10px; }
-.card-head h2 { color: #fff; font-size: .865rem; font-weight: 700; letter-spacing: -.01em; }
-.card-head .icon { width: 27px; height: 27px; background: rgba(255,230,0,.15); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: var(--yellow); font-size: .78rem; flex-shrink: 0; }
-.card-head .count-badge { margin-left: auto; background: var(--yellow); color: var(--blue); font-size: .67rem; font-weight: 800; min-width: 21px; height: 21px; padding: 0 7px; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
-.card-body { padding: 18px; }
+/* ══════════ CARD ══════════ */
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-sm);overflow:hidden;border:1px solid var(--border)}
+.card-head{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);padding:11px 15px;display:flex;align-items:center;gap:9px}
+.card-head h2{color:#fff;font-size:.83rem;font-weight:700;letter-spacing:-.01em}
+.card-head .icon{width:25px;height:25px;background:rgba(255,230,0,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:.73rem;flex-shrink:0}
+.card-head .count-badge{margin-left:auto;background:var(--yellow);color:var(--blue);font-size:.64rem;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.card-body{padding:15px}
 
-/* ── FORM FIELDS ── */
-.field { margin-bottom: 13px; }
-.field:last-of-type { margin-bottom: 0; }
-.field label { display: flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
-.field label i { color: var(--blue-light); }
-.input-wrap { position: relative; }
-.input-prefix { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: .78rem; font-weight: 700; color: var(--text-3); pointer-events: none; font-family: var(--mono); }
-.inp { width: 100%; padding: 10px 11px 10px 34px; border: 2px solid var(--border); border-radius: var(--radius-md); font-family: var(--mono); font-size: .95rem; font-weight: 700; color: var(--text-1); background: var(--surface); outline: none; transition: border-color .17s, box-shadow .17s, background .17s; }
-.inp::placeholder { color: #C5C8DC; font-weight: 500; }
-.inp:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(61,69,152,.12); background: #fff; }
-.inp.error { border-color: var(--danger); background: var(--danger-bg); }
-.inp-suffix-wrap { position: relative; }
-.inp-suffix { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: .75rem; font-weight: 700; color: var(--text-3); pointer-events: none; font-family: var(--mono); }
-.inp-no-prefix { padding: 10px 38px 10px 12px !important; }
-.name-inp { width: 100%; padding: 9px 11px; border: 2px solid var(--border); border-radius: var(--radius-md); font-size: .86rem; color: var(--text-1); background: var(--surface); outline: none; font-family: 'Inter', sans-serif; transition: border-color .17s, background .17s; }
-.name-inp:focus { border-color: var(--blue-light); background: #fff; }
-.divider { height: 1px; background: var(--border); margin: 14px 0; }
+/* ══════════ FORM ══════════ */
+.field{margin-bottom:11px}
+.field:last-of-type{margin-bottom:0}
+.field label{display:flex;align-items:center;gap:6px;font-size:.65rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.field label i{color:var(--blue-light)}
+.input-wrap{position:relative}
+.input-prefix{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.74rem;font-weight:700;color:var(--t3);pointer-events:none;font-family:var(--mono)}
+.inp{width:100%;padding:10px 10px 10px 30px;border:2px solid var(--border);border-radius:var(--r-md);font-family:var(--mono);font-size:.92rem;font-weight:700;color:var(--t1);background:var(--surface);outline:none;transition:border-color .17s,box-shadow .17s,background .17s;-webkit-appearance:none}
+.inp::placeholder{color:#C5C8DC;font-weight:500}
+.inp:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(61,69,152,.12);background:#fff}
+.inp.error{border-color:var(--danger);background:var(--danger-bg)}
+.inp-suffix-wrap{position:relative}
+.inp-suffix{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:700;color:var(--t3);pointer-events:none;font-family:var(--mono)}
+.inp-no-prefix{padding:10px 34px 10px 11px!important}
+.name-inp{width:100%;padding:9px 10px;border:2px solid var(--border);border-radius:var(--r-md);font-size:.84rem;color:var(--t1);background:var(--surface);outline:none;font-family:'Inter',sans-serif;transition:border-color .17s,background .17s;-webkit-appearance:none}
+.name-inp:focus{border-color:var(--blue-light);background:#fff}
+.divider{height:1px;background:var(--border);margin:12px 0}
 
-/* ── TOGGLES ── */
-.toggle-label { font-size: .68rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .07em; display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
-.toggle-label i { color: var(--blue-light); }
-.toggle-group { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-radius: var(--radius-md); border: 2px solid var(--border); overflow: hidden; }
-.toggle-btn { padding: 9px 8px; border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: .79rem; font-weight: 600; color: var(--text-2); cursor: pointer; transition: all .17s; display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; }
-.toggle-btn:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--border); }
-.toggle-btn.active { background: var(--blue); color: var(--yellow); font-weight: 700; }
-.toggle-btn.active::after { display: none; }
-.toggle-btn:not(.active):hover { background: rgba(26,31,112,.05); color: var(--blue); }
+/* ══════════ TOGGLES ══════════ */
+.toggle-label{font-size:.65rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.toggle-label i{color:var(--blue-light)}
+.toggle-group{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:var(--r-md);border:2px solid var(--border);overflow:hidden}
+.toggle-btn{padding:9px 6px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:.77rem;font-weight:600;color:var(--t2);cursor:pointer;transition:all .17s;display:flex;align-items:center;justify-content:center;gap:5px;position:relative;-webkit-tap-highlight-color:transparent}
+.toggle-btn:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--border)}
+.toggle-btn.active{background:var(--blue);color:var(--yellow);font-weight:700}
+.toggle-btn.active::after{display:none}
 
-/* ── PESO HINT ── */
-.peso-hint { margin-top: 5px; font-size: .67rem; color: var(--text-3); display: flex; align-items: center; gap: 5px; padding: 5px 8px; background: rgba(255,200,0,.07); border-radius: var(--radius-sm); border: 1px solid rgba(255,200,0,.2); }
-.peso-hint i { color: var(--warn); font-size: .68rem; flex-shrink: 0; }
+/* ══════════ PESO HINT ══════════ */
+.peso-hint{margin-top:5px;font-size:.64rem;color:var(--t3);display:flex;align-items:center;gap:5px;padding:4px 7px;background:rgba(255,200,0,.07);border-radius:var(--r-sm);border:1px solid rgba(255,200,0,.2)}
+.peso-hint i{color:var(--warn);font-size:.65rem;flex-shrink:0}
 
-/* ── CALC PREVIEW STRIP ── */
-.calc-preview { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; }
-.cp-row { display: flex; justify-content: space-between; align-items: flex-start; }
-.cp-label { font-size: .69rem; color: var(--text-3); font-weight: 600; display: flex; align-items: center; gap: 5px; padding-top: 1px; }
-.cp-value { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--text-2); text-align: right; }
-.cp-sub { font-size: .62rem; color: var(--text-3); font-style: italic; margin-top: 1px; text-align: right; }
-.cp-row.hl .cp-label { color: var(--blue-light); font-weight: 700; }
-.cp-row.hl .cp-value { color: var(--blue); font-size: .9rem; }
-.cp-divider { height: 1px; background: var(--border); margin: 2px 0; }
+/* ══════════ PREVIEW STRIP ══════════ */
+.calc-preview{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.cp-row{display:flex;justify-content:space-between;align-items:flex-start}
+.cp-label{font-size:.66rem;color:var(--t3);font-weight:600;display:flex;align-items:center;gap:5px;padding-top:1px}
+.cp-value{font-family:var(--mono);font-size:.79rem;font-weight:700;color:var(--t2);text-align:right}
+.cp-sub{font-size:.59rem;color:var(--t3);font-style:italic;margin-top:1px;text-align:right}
+.cp-row.hl .cp-label{color:var(--blue-light);font-weight:700}
+.cp-row.hl .cp-value{color:var(--blue);font-size:.87rem}
+.cp-divider{height:1px;background:var(--border);margin:2px 0}
 
-/* ── BUTTONS ── */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border: none; border-radius: var(--radius-md); font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; transition: all .17s; }
-.btn-cta { background: var(--yellow); color: var(--blue); width: 100%; box-shadow: 0 2px 8px rgba(255,230,0,.28); }
-.btn-cta:hover { background: var(--yellow-hover); box-shadow: 0 4px 14px rgba(255,230,0,.42); transform: translateY(-1px); }
-.btn-cta:active { transform: translateY(0); }
-.btn-ghost { background: transparent; color: var(--text-2); border: 1.5px solid var(--border); width: 100%; font-size: .75rem; }
-.btn-ghost:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-bg); }
+/* ══════════ BUTTONS ══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border:none;border-radius:var(--r-md);font-family:'Inter',sans-serif;font-size:.79rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:all .17s;-webkit-tap-highlight-color:transparent}
+.btn-cta{background:var(--yellow);color:var(--blue);width:100%;box-shadow:0 2px 8px rgba(255,230,0,.28)}
+.btn-cta:hover{background:var(--yellow-h);transform:translateY(-1px)}
+.btn-cta:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--t2);border:1.5px solid var(--border);width:100%;font-size:.73rem}
+.btn-ghost:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-bg)}
 
-/* ── HEALTH BAR ── */
-.health-bar-wrap { margin-bottom: 16px; }
-.health-bar-labels { display: flex; justify-content: space-between; margin-bottom: 5px; }
-.health-bar-labels span { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
-.health-bar-track { width: 100%; height: 7px; background: linear-gradient(to right, var(--danger) 0%, var(--warn) 40%, var(--success) 72%, #00C85F 100%); border-radius: 99px; position: relative; overflow: visible; }
-.health-bar-thumb { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 13px; height: 13px; background: #fff; border: 3px solid var(--blue); border-radius: 50%; box-shadow: 0 1px 6px rgba(0,0,0,.2); transition: left .4s cubic-bezier(.34,1.56,.64,1); }
-.health-label { text-align: center; margin-top: 6px; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+/* ══════════ HEALTH BAR ══════════ */
+.health-bar-wrap{margin-bottom:14px}
+.health-bar-labels{display:flex;justify-content:space-between;margin-bottom:5px}
+.health-bar-labels span{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t3)}
+.health-bar-track{width:100%;height:6px;background:linear-gradient(to right,var(--danger) 0%,var(--warn) 40%,var(--success) 72%,#00C85F 100%);border-radius:99px;position:relative;overflow:visible}
+.health-bar-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;background:#fff;border:3px solid var(--blue);border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.2);transition:left .4s cubic-bezier(.34,1.56,.64,1)}
+.health-label{text-align:center;margin-top:5px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 
-/* ── METRICS GRID ── */
-.metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-@media (max-width: 1100px) { .metric-grid { grid-template-columns: repeat(2, 1fr); } }
-.metric { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; transition: border-color .2s, background .2s; }
-.metric.positive { background: var(--success-bg); border-color: rgba(0,166,80,.25); }
-.metric.negative { background: var(--danger-bg); border-color: rgba(217,48,37,.25); }
-.metric-label { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3); display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
-.metric.positive .metric-label { color: var(--success); }
-.metric.negative .metric-label { color: var(--danger); }
-.metric-value { font-family: var(--mono); font-size: 1.18rem; font-weight: 700; color: var(--text-1); line-height: 1; }
-.metric.positive .metric-value { color: var(--success); }
-.metric.negative .metric-value { color: var(--danger); }
-.metric-sub { font-size: .65rem; color: var(--text-3); margin-top: 5px; }
+/* ══════════ METRICS ══════════ */
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:1300px){.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.metric-grid{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:11px 12px;transition:border-color .2s,background .2s}
+.metric.positive{background:var(--success-bg);border-color:rgba(0,166,80,.25)}
+.metric.negative{background:var(--danger-bg);border-color:rgba(217,48,37,.25)}
+.metric-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.metric.positive .metric-label{color:var(--success)}
+.metric.negative .metric-label{color:var(--danger)}
+.metric-value{font-family:var(--mono);font-size:1.08rem;font-weight:700;color:var(--t1);line-height:1}
+.metric.positive .metric-value{color:var(--success)}
+.metric.negative .metric-value{color:var(--danger)}
+.metric-sub{font-size:.62rem;color:var(--t3);margin-top:4px}
 
-/* ── EMPTY STATE ── */
-.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px 20px; text-align: center; gap: 10px; }
-.empty-icon { width: 52px; height: 52px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--text-3); border: 2px dashed var(--border); }
-.empty h3 { font-size: .87rem; font-weight: 700; color: var(--text-2); }
-.empty p  { font-size: .76rem; color: var(--text-3); line-height: 1.55; }
+/* ══════════ EMPTY ══════════ */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center;gap:9px}
+.empty-icon{width:46px;height:46px;background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--t3);border:2px dashed var(--border)}
+.empty h3{font-size:.83rem;font-weight:700;color:var(--t2)}
+.empty p{font-size:.73rem;color:var(--t3);line-height:1.55}
 
-/* ── COMPARISON TABLE ── */
-.comp-scroll { overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; }
-.comp-table { width: 100%; border-collapse: collapse; min-width: 820px; }
-.comp-table thead tr { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%); }
-.comp-table th { padding: 9px 12px; font-size: .63rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: rgba(255,255,255,.7); text-align: right; white-space: nowrap; }
-.comp-table th:first-child { text-align: left; }
-.comp-table tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
-.comp-table tbody tr:last-child { border-bottom: none; }
-.comp-table tbody tr:hover { background: var(--surface); }
-.comp-table td { padding: 10px 12px; font-size: .8rem; text-align: right; color: var(--text-1); vertical-align: middle; }
-.comp-table td:first-child { text-align: left; }
-.comp-table td.mono { font-family: var(--mono); font-size: .78rem; font-weight: 600; }
-.comp-table td.pos { color: var(--success); font-family: var(--mono); font-weight: 700; }
-.comp-table td.neg { color: var(--danger); font-family: var(--mono); font-weight: 700; }
-.prod-name { font-weight: 700; color: var(--blue); font-size: .83rem; }
-.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .61rem; font-weight: 700; padding: 2px 6px; border-radius: 20px; white-space: nowrap; }
-.chip-premium  { background: rgba(255,230,0,.18); color: #8B6E00; border: 1px solid rgba(255,200,0,.3); }
-.chip-classico { background: rgba(61,69,152,.1); color: var(--blue-light); border: 1px solid rgba(61,69,152,.2); }
-.chip-vendedor { background: rgba(217,48,37,.08); color: var(--danger); border: 1px solid rgba(217,48,37,.15); }
-.chip-comprador{ background: var(--success-bg); color: var(--success); border: 1px solid rgba(0,166,80,.2); }
-.chip-peso { background: rgba(245,158,11,.1); color: #92400E; border: 1px solid rgba(245,158,11,.25); }
-.del-btn { width: 27px; height: 27px; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--text-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .13s, color .13s; font-size: .78rem; }
-.del-btn:hover { background: var(--danger-bg); color: var(--danger); }
+/* ══════════ COMPARISON — TABLE (desktop) ══════════ */
+.comp-table-wrap{overflow-x:auto;margin:0 -15px;padding:0 15px 2px}
+.comp-table{width:100%;border-collapse:collapse;min-width:780px}
+.comp-table thead tr{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%)}
+.comp-table th{padding:8px 10px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.7);text-align:right;white-space:nowrap}
+.comp-table th:first-child{text-align:left}
+.comp-table tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+.comp-table tbody tr:last-child{border-bottom:none}
+.comp-table tbody tr:hover{background:var(--surface)}
+.comp-table td{padding:9px 10px;font-size:.77rem;text-align:right;color:var(--t1);vertical-align:middle}
+.comp-table td:first-child{text-align:left}
+.comp-table td.mono{font-family:var(--mono);font-size:.75rem;font-weight:600}
+.comp-table td.pos{color:var(--success);font-family:var(--mono);font-weight:700}
+.comp-table td.neg{color:var(--danger);font-family:var(--mono);font-weight:700}
 
-/* ── MODAL ── */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(10,12,40,.55); backdrop-filter: blur(3px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .22s; }
-.modal-backdrop.open { opacity: 1; pointer-events: all; }
-.modal { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; transform: translateY(12px); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
-.modal-backdrop.open .modal { transform: translateY(0); }
-.modal-head { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%); padding: 16px 20px; display: flex; align-items: center; gap: 11px; position: sticky; top: 0; z-index: 1; }
-.modal-head .icon { width: 30px; height: 30px; background: rgba(255,230,0,.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--yellow); font-size: .85rem; flex-shrink: 0; }
-.modal-head h2 { color: #fff; font-size: .93rem; font-weight: 700; }
-.modal-head p  { color: rgba(255,255,255,.5); font-size: .71rem; margin-top: 2px; }
-.modal-close { margin-left: auto; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: #fff; width: 30px; height: 30px; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .85rem; transition: background .15s; }
-.modal-close:hover { background: rgba(255,255,255,.22); }
-.modal-body { padding: 20px; }
-.modal-section { margin-bottom: 22px; }
-.modal-section:last-of-type { margin-bottom: 0; }
-.modal-section-title { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
-.modal-section-title i { color: var(--blue-light); }
-.modal-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
-.modal-row:last-child { margin-bottom: 0; }
-.modal-row-label { flex: 1; }
-.modal-row-label strong { display: block; font-size: .82rem; font-weight: 700; color: var(--text-1); }
-.modal-row-label span  { display: block; font-size: .7rem; color: var(--text-3); margin-top: 2px; }
-.modal-inp-wrap { position: relative; width: 110px; flex-shrink: 0; }
-.modal-inp-suffix { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: .75rem; font-weight: 700; color: var(--text-3); pointer-events: none; font-family: var(--mono); }
-.modal-inp { width: 100%; padding: 9px 28px 9px 10px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--text-1); background: var(--surface); outline: none; text-align: right; transition: border-color .17s; }
-.modal-inp:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(61,69,152,.1); background: #fff; }
-.modal-note { background: rgba(61,69,152,.06); border: 1px solid rgba(61,69,152,.12); border-radius: var(--radius-sm); padding: 10px 13px; font-size: .73rem; color: var(--text-2); line-height: 1.55; display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; }
-.modal-note i { color: var(--blue-light); margin-top: 1px; flex-shrink: 0; }
-.modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; background: var(--surface); position: sticky; bottom: 0; }
-.btn-save { background: var(--yellow); color: var(--blue); border: none; padding: 9px 20px; border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 7px; transition: background .15s; }
-.btn-save:hover { background: var(--yellow-hover); }
-.btn-cancel { background: transparent; color: var(--text-2); border: 1.5px solid var(--border); padding: 9px 16px; border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 600; cursor: pointer; }
-.btn-cancel:hover { border-color: var(--text-2); }
-.frete-info-cell { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 8px; font-size: .67rem; text-align: center; }
-.frete-info-cell .fci-label { color: var(--text-3); font-weight: 600; margin-bottom: 3px; }
-.frete-info-cell .fci-value { font-family: var(--mono); font-weight: 700; color: var(--text-1); }
-.frete-info-cell.active { border-color: var(--blue-light); background: rgba(61,69,152,.06); }
-.frete-info-cell.active .fci-label { color: var(--blue-light); }
-.frete-info-cell.active .fci-value { color: var(--blue); }
+/* ══════════ COMPARISON — CARDS (mobile) ══════════ */
+.comp-cards{display:flex;flex-direction:column;gap:10px}
+.comp-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.comp-card-head{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.comp-card-head .prod-name{color:#fff;font-weight:700;font-size:.82rem}
+.comp-card-body{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.comp-field{display:flex;flex-direction:column;gap:2px}
+.comp-field-label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--t3)}
+.comp-field-value{font-family:var(--mono);font-size:.83rem;font-weight:700;color:var(--t1)}
+.comp-field-value.pos{color:var(--success)}
+.comp-field-value.neg{color:var(--danger)}
+.comp-card-chips{display:flex;gap:4px;flex-wrap:wrap;padding:0 12px 10px}
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
-.fade-up { animation: fadeUp .24s ease both; }
-@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-4px)} 40%,80%{transform:translateX(4px)} }
-.shake { animation: shake .33s ease; }
+/* shared chip */
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.59rem;font-weight:700;padding:2px 5px;border-radius:20px;white-space:nowrap}
+.chip-premium{background:rgba(255,230,0,.18);color:#8B6E00;border:1px solid rgba(255,200,0,.3)}
+.chip-classico{background:rgba(61,69,152,.1);color:var(--blue-light);border:1px solid rgba(61,69,152,.2)}
+.chip-vendedor{background:rgba(217,48,37,.08);color:var(--danger);border:1px solid rgba(217,48,37,.15)}
+.chip-comprador{background:var(--success-bg);color:var(--success);border:1px solid rgba(0,166,80,.2)}
+.chip-peso{background:rgba(245,158,11,.1);color:#92400E;border:1px solid rgba(245,158,11,.25)}
 
-/* ── TOAST ── */
-.toast { position: fixed; bottom: 22px; right: 22px; background: var(--blue); color: #fff; padding: 10px 15px; border-radius: var(--radius-md); font-size: .8rem; font-weight: 600; box-shadow: var(--shadow-md); border-left: 4px solid var(--yellow); animation: fadeUp .23s ease both; z-index: 999; display: flex; align-items: center; gap: 8px; }
-.toast.error { background: var(--danger); border-left-color: #fff; }
+.prod-name{font-weight:700;color:var(--blue);font-size:.8rem}
+.del-btn{width:28px;height:28px;border:none;background:rgba(255,255,255,.15);border-radius:var(--r-sm);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .13s;font-size:.76rem;flex-shrink:0}
+.del-btn:hover{background:rgba(217,48,37,.7)}
+/* desktop del-btn inside table */
+.comp-table .del-btn{background:transparent;color:var(--t3)}
+.comp-table .del-btn:hover{background:var(--danger-bg);color:var(--danger)}
 
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+/* ══════════ BASIC CALCULATOR ══════════ */
+.bcalc{display:flex;flex-direction:column}
+.bcalc-display{background:var(--blue);padding:13px 15px 11px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-height:68px;border:1.5px solid var(--blue-mid);border-bottom:none}
+.bcalc-expr{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.4);min-height:1em;text-align:right;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bcalc-main{font-family:var(--mono);font-size:1.65rem;font-weight:700;color:#fff;line-height:1.1;word-break:break-all;text-align:right;max-width:100%;overflow:hidden}
+.bcalc-main.small{font-size:1.2rem}
+.bcalc-main.error-disp{color:var(--danger);font-size:1rem}
+.bcalc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1.5px solid var(--border);border-top:none;border-radius:0 0 var(--r-md) var(--r-md);overflow:hidden}
+.ckey{background:var(--card);border:none;padding:0;height:52px;font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--t1);cursor:pointer;transition:background .1s;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent}
+.ckey:hover{background:var(--surface)}
+.ckey:active{background:#DDE0F5}
+.ckey.op{background:rgba(61,69,152,.07);color:var(--blue-light);font-size:1.15rem}
+.ckey.op:hover{background:rgba(61,69,152,.14)}
+.ckey.op:active{background:rgba(61,69,152,.22)}
+.ckey.eq{background:var(--yellow);color:var(--blue);font-size:1.25rem}
+.ckey.eq:hover{background:var(--yellow-h)}
+.ckey.eq:active{background:#E8D400}
+.ckey.clr{background:rgba(217,48,37,.06);color:var(--danger);font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-family:'Inter',sans-serif}
+.ckey.clr:hover{background:rgba(217,48,37,.12)}
+.ckey.zero{grid-column:span 2}
+.ckey.back{color:var(--t2);font-size:.92rem;font-family:'Inter',sans-serif}
+.ckey.back:hover{color:var(--danger)}
+/* Mobile: make calculator keys bigger for thumbs */
+@media(max-width:700px){
+  .bcalc-grid{gap:2px}
+  .ckey{height:60px;font-size:1.1rem}
+  .bcalc-main{font-size:2rem}
+}
+
+/* ══════════ MODAL ══════════ */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,12,40,.55);backdrop-filter:blur(3px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .22s}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-xl);width:100%;max-width:500px;max-height:90vh;overflow-y:auto;transform:translateY(12px);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.modal-backdrop.open .modal{transform:translateY(0)}
+.modal-head{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);padding:14px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:1}
+.modal-head .icon{width:28px;height:28px;background:rgba(255,230,0,.15);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:.8rem;flex-shrink:0}
+.modal-head h2{color:#fff;font-size:.88rem;font-weight:700}
+.modal-head p{color:rgba(255,255,255,.5);font-size:.68rem;margin-top:2px}
+.modal-close{margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;width:28px;height:28px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.22)}
+.modal-body{padding:18px}
+.modal-section{margin-bottom:20px}
+.modal-section:last-of-type{margin-bottom:0}
+.modal-section-title{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:11px;padding-bottom:7px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.modal-section-title i{color:var(--blue-light)}
+.modal-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal-row:last-child{margin-bottom:0}
+.modal-row-label{flex:1}
+.modal-row-label strong{display:block;font-size:.8rem;font-weight:700;color:var(--t1)}
+.modal-row-label span{display:block;font-size:.68rem;color:var(--t3);margin-top:2px}
+.modal-inp-wrap{position:relative;width:105px;flex-shrink:0}
+.modal-inp-suffix{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:700;color:var(--t3);pointer-events:none;font-family:var(--mono)}
+.modal-inp{width:100%;padding:8px 24px 8px 9px;border:2px solid var(--border);border-radius:var(--r-sm);font-family:var(--mono);font-size:.88rem;font-weight:700;color:var(--t1);background:var(--surface);outline:none;text-align:right;transition:border-color .17s;-webkit-appearance:none}
+.modal-inp:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(61,69,152,.1);background:#fff}
+.modal-note{background:rgba(61,69,152,.06);border:1px solid rgba(61,69,152,.12);border-radius:var(--r-sm);padding:9px 12px;font-size:.7rem;color:var(--t2);line-height:1.55;display:flex;gap:8px;align-items:flex-start;margin-top:12px}
+.modal-note i{color:var(--blue-light);margin-top:1px;flex-shrink:0}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:var(--surface);position:sticky;bottom:0}
+.btn-save{background:var(--yellow);color:var(--blue);border:none;padding:8px 17px;border-radius:var(--r-sm);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s}
+.btn-save:hover{background:var(--yellow-h)}
+.btn-cancel{background:transparent;color:var(--t2);border:1.5px solid var(--border);padding:8px 13px;border-radius:var(--r-sm);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer}
+.btn-cancel:hover{border-color:var(--t2)}
+.frete-info-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:5px 7px;font-size:.64rem;text-align:center}
+.frete-info-cell .fci-label{color:var(--t3);font-weight:600;margin-bottom:3px}
+.frete-info-cell .fci-value{font-family:var(--mono);font-weight:700;color:var(--t1)}
+.frete-info-cell.active{border-color:var(--blue-light);background:rgba(61,69,152,.06)}
+.frete-info-cell.active .fci-label{color:var(--blue-light)}
+.frete-info-cell.active .fci-value{color:var(--blue)}
+
+/* ══════════ ANIMATIONS ══════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .22s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.shake{animation:shake .32s ease}
+
+/* ══════════ TOAST ══════════ */
+.toast{position:fixed;bottom:16px;right:16px;left:16px;max-width:340px;margin:0 auto;background:var(--blue);color:#fff;padding:10px 14px;border-radius:var(--r-md);font-size:.79rem;font-weight:600;box-shadow:var(--sh-md);border-left:4px solid var(--yellow);animation:fadeUp .22s ease both;z-index:999;display:flex;align-items:center;gap:7px}
+@media(min-width:480px){.toast{left:auto;right:20px;bottom:20px;max-width:320px;margin:0}}
+.toast.error{background:var(--danger);border-left-color:#fff}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
 </style>
 </head>
 <body>
 
-<!-- ══ HEADER ══ -->
+<!-- HEADER -->
 <header class="header">
   <div class="header-inner">
     <div class="header-logo">🛒</div>
     <div class="header-copy">
       <h1>Calculadora de Rentabilidade</h1>
-      <p>Análise financeira de produtos do Mercado Livre</p>
+      <p>Análise financeira · Mercado Livre</p>
     </div>
     <div class="header-right">
       <span class="header-badge">Gratuito</span>
       <button class="btn-settings" onclick="openSettings()">
-        <i class="fas fa-sliders"></i> Taxas e Frete
+        <i class="fas fa-sliders"></i><span class="btn-settings-txt"> Taxas e Frete</span>
       </button>
     </div>
   </div>
 </header>
 
-<!-- ══ APP ══ -->
+<!-- APP -->
 <main class="app">
 
-  <!-- ── ESQUERDA: formulário fixo ── -->
+  <!-- COL 1: Formulário -->
   <div class="panel-left">
     <div class="card">
       <div class="card-head">
@@ -275,14 +316,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
         <h2>Dados do Produto</h2>
       </div>
       <div class="card-body">
-
         <div class="field">
-          <label><i class="fas fa-tag"></i>Nome <span style="color:var(--text-3);text-transform:none;letter-spacing:0;font-weight:500;margin-left:2px">(opcional)</span></label>
+          <label><i class="fas fa-tag"></i>Nome <span style="color:var(--t3);text-transform:none;letter-spacing:0;font-weight:500;margin-left:2px">(opcional)</span></label>
           <input type="text" class="name-inp" id="productName" placeholder="Ex: Fone Bluetooth JBL T510">
         </div>
-
         <div class="divider"></div>
-
         <div class="field">
           <label><i class="fas fa-boxes-stacked"></i>Custo do Produto</label>
           <div class="input-wrap">
@@ -290,7 +328,6 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
             <input class="inp" type="text" id="cost" placeholder="0,00" inputmode="numeric" autocomplete="off">
           </div>
         </div>
-
         <div class="field">
           <label><i class="fas fa-store"></i>Valor Anunciado</label>
           <div class="input-wrap">
@@ -298,48 +335,33 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
             <input class="inp" type="text" id="listed" placeholder="0,00" inputmode="numeric" autocomplete="off">
           </div>
         </div>
-
         <div class="field">
-          <label><i class="fas fa-weight-hanging"></i>Peso do produto <span style="color:var(--text-3);text-transform:none;letter-spacing:0;font-weight:500;margin-left:2px">(opcional)</span></label>
+          <label><i class="fas fa-weight-hanging"></i>Peso <span style="color:var(--t3);text-transform:none;letter-spacing:0;font-weight:500;margin-left:2px">(opcional)</span></label>
           <div class="inp-suffix-wrap">
-            <input class="inp inp-no-prefix" type="number" id="weight" placeholder="ex: 0.5" min="0" max="200" step="0.1" autocomplete="off">
+            <input class="inp inp-no-prefix" type="number" id="weight" placeholder="ex: 0.5" min="0" max="200" step="0.1" autocomplete="off" inputmode="decimal">
             <span class="inp-suffix">kg</span>
           </div>
           <div class="peso-hint" id="pesoHint">
             <i class="fas fa-triangle-exclamation"></i>
-            <span>Sem peso — usando média ML (0,3–5 kg): R$ 15,20</span>
+            <span>Sem peso — média ML (0,3–5 kg): R$ 15,20</span>
           </div>
         </div>
-
         <div class="divider"></div>
-
         <div class="field">
           <div class="toggle-label"><i class="fas fa-rectangle-ad"></i>Tipo de anúncio</div>
           <div class="toggle-group">
-            <button class="toggle-btn active" id="btn-classico" onclick="setListing('classico')">
-              <i class="fas fa-tag"></i> Clássico
-            </button>
-            <button class="toggle-btn" id="btn-premium" onclick="setListing('premium')">
-              <i class="fas fa-star"></i> Premium
-            </button>
+            <button class="toggle-btn active" id="btn-classico" onclick="setListing('classico')"><i class="fas fa-tag"></i> Clássico</button>
+            <button class="toggle-btn" id="btn-premium" onclick="setListing('premium')"><i class="fas fa-star"></i> Premium</button>
           </div>
         </div>
-
         <div class="field">
           <div class="toggle-label"><i class="fas fa-truck"></i>Quem paga o frete</div>
           <div class="toggle-group">
-            <button class="toggle-btn active" id="btn-comprador" onclick="setFrete('comprador')">
-              <i class="fas fa-user"></i> Comprador
-            </button>
-            <button class="toggle-btn" id="btn-vendedor" onclick="setFrete('vendedor')">
-              <i class="fas fa-store"></i> Eu (vendedor)
-            </button>
+            <button class="toggle-btn active" id="btn-comprador" onclick="setFrete('comprador')"><i class="fas fa-user"></i> Comprador</button>
+            <button class="toggle-btn" id="btn-vendedor" onclick="setFrete('vendedor')"><i class="fas fa-store"></i> Eu (vendedor)</button>
           </div>
         </div>
-
         <div class="divider"></div>
-
-        <!-- Preview strip -->
         <div class="calc-preview">
           <div class="cp-row">
             <span class="cp-label"><i class="fas fa-percent"></i> Comissão ML</span>
@@ -358,21 +380,16 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
             <span class="cp-value" id="prev-liquido">—</span>
           </div>
         </div>
-
-        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
-          <button class="btn btn-cta" onclick="addToComparison()">
-            <i class="fas fa-plus-circle"></i> Adicionar à Comparação
-          </button>
-          <button class="btn btn-ghost" onclick="clearForm()">
-            <i class="fas fa-rotate-left"></i> Limpar campos
-          </button>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:7px">
+          <button class="btn btn-cta" onclick="addToComparison()"><i class="fas fa-plus-circle"></i> Adicionar à Comparação</button>
+          <button class="btn btn-ghost" onclick="clearForm()"><i class="fas fa-rotate-left"></i> Limpar campos</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── DIREITA TOPO: Resultados ── -->
-  <div class="panel-right-top">
+  <!-- COL 2: Resultados -->
+  <div class="panel-center-top">
     <div class="card">
       <div class="card-head">
         <div class="icon"><i class="fas fa-chart-line"></i></div>
@@ -388,8 +405,47 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
     </div>
   </div>
 
-  <!-- ── DIREITA BAIXO: Comparação ── -->
-  <div class="panel-right-bottom">
+  <!-- COL 3: Calculadora Básica -->
+  <div class="panel-right">
+    <div class="card">
+      <div class="card-head">
+        <div class="icon"><i class="fas fa-hashtag"></i></div>
+        <h2>Calculadora</h2>
+      </div>
+      <div class="card-body" style="padding:0">
+        <div class="bcalc">
+          <div class="bcalc-display">
+            <div class="bcalc-expr" id="bc-expr">&nbsp;</div>
+            <div class="bcalc-main" id="bc-main">0</div>
+          </div>
+          <div class="bcalc-grid">
+            <button class="ckey clr" onclick="bcClear()">AC</button>
+            <button class="ckey back" onclick="bcBack()"><i class="fas fa-delete-left"></i></button>
+            <button class="ckey pct op" onclick="bcPercent()">%</button>
+            <button class="ckey op" onclick="bcOp('÷')">÷</button>
+            <button class="ckey" onclick="bcNum('7')">7</button>
+            <button class="ckey" onclick="bcNum('8')">8</button>
+            <button class="ckey" onclick="bcNum('9')">9</button>
+            <button class="ckey op" onclick="bcOp('×')">×</button>
+            <button class="ckey" onclick="bcNum('4')">4</button>
+            <button class="ckey" onclick="bcNum('5')">5</button>
+            <button class="ckey" onclick="bcNum('6')">6</button>
+            <button class="ckey op" onclick="bcOp('−')">−</button>
+            <button class="ckey" onclick="bcNum('1')">1</button>
+            <button class="ckey" onclick="bcNum('2')">2</button>
+            <button class="ckey" onclick="bcNum('3')">3</button>
+            <button class="ckey op" onclick="bcOp('+')">+</button>
+            <button class="ckey zero" onclick="bcNum('0')">0</button>
+            <button class="ckey" onclick="bcDot()">,</button>
+            <button class="ckey eq" onclick="bcEquals()">=</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2 — Comparação -->
+  <div class="panel-bottom">
     <div class="card">
       <div class="card-head">
         <div class="icon"><i class="fas fa-table-columns"></i></div>
@@ -408,14 +464,14 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
 
 </main>
 
-<!-- ══ MODAL ══ -->
+<!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClick(event)">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div class="icon"><i class="fas fa-sliders"></i></div>
       <div>
         <h2>Configurações de Taxas</h2>
-        <p>Ajuste conforme sua categoria e condições de venda</p>
+        <p>Ajuste conforme sua categoria</p>
       </div>
       <button class="modal-close" onclick="closeSettings()"><i class="fas fa-xmark"></i></button>
     </div>
@@ -425,217 +481,174 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--surface); 
         <div class="modal-row">
           <div class="modal-row-label">
             <strong><i class="fas fa-tag" style="color:var(--blue-light);margin-right:4px"></i>Anúncio Clássico</strong>
-            <span>% cobrado sobre o valor anunciado</span>
+            <span>% sobre o valor anunciado</span>
           </div>
           <div class="modal-inp-wrap">
-            <input class="modal-inp" type="number" id="cfg-classico" value="13" min="0" max="100" step="0.1">
+            <input class="modal-inp" type="number" id="cfg-classico" value="13" min="0" max="100" step="0.1" inputmode="decimal">
             <span class="modal-inp-suffix">%</span>
           </div>
         </div>
         <div class="modal-row">
           <div class="modal-row-label">
             <strong><i class="fas fa-star" style="color:#B8860B;margin-right:4px"></i>Anúncio Premium</strong>
-            <span>% cobrado sobre o valor anunciado</span>
+            <span>% sobre o valor anunciado</span>
           </div>
           <div class="modal-inp-wrap">
-            <input class="modal-inp" type="number" id="cfg-premium" value="18" min="0" max="100" step="0.1">
+            <input class="modal-inp" type="number" id="cfg-premium" value="18" min="0" max="100" step="0.1" inputmode="decimal">
             <span class="modal-inp-suffix">%</span>
           </div>
         </div>
       </div>
-
       <div class="modal-section">
         <div class="modal-section-title"><i class="fas fa-truck"></i> Tabela de Frete (Mercado Envios)</div>
-        <p style="font-size:.75rem;color:var(--text-2);line-height:1.55;margin-bottom:12px">
-          O frete é calculado automaticamente cruzando o <strong>peso</strong> com o <strong>valor anunciado</strong> na tabela oficial do ML.
+        <p style="font-size:.73rem;color:var(--t2);line-height:1.55;margin-bottom:10px">
+          Calculado cruzando <strong>peso</strong> e <strong>valor anunciado</strong> na tabela oficial do ML.
         </p>
-        <div id="fretePreviewGrid" style="margin-bottom:12px"></div>
+        <div id="fretePreviewGrid" style="margin-bottom:10px"></div>
         <div class="modal-note">
           <i class="fas fa-circle-info"></i>
-          <span>Sem peso informado, usa-se a <strong>média de R$ 15,20</strong> (pesos de 0,3–5 kg, todas as faixas de valor).</span>
+          <span>Sem peso informado, usa-se <strong>média R$ 15,20</strong> (pesos 0,3–5 kg, todas as faixas).</span>
         </div>
       </div>
     </div>
     <div class="modal-foot">
       <button class="btn-cancel" onclick="closeSettings()">Fechar</button>
-      <button class="btn-save" onclick="saveSettings()">
-        <i class="fas fa-floppy-disk"></i> Salvar taxas
-      </button>
+      <button class="btn-save" onclick="saveSettings()"><i class="fas fa-floppy-disk"></i> Salvar taxas</button>
     </div>
   </div>
 </div>
 
 <script>
-/* ── FREIGHT TABLE ── */
-const FRETE_COLS       = [0, 19, 49, 79, 100, 120, 150, 200];
-const FRETE_COL_LABELS = ['R$ 0–18,99','R$ 19–48,99','R$ 49–78,99','R$ 79–99,99','R$ 100–119,99','R$ 120–149,99','R$ 150–199,99','R$ 200+'];
-const FRETE_TABLE = [
-  [0.3,      [5.65, 6.55, 7.75,12.35,14.35,16.45,18.45,20.95]],
-  [0.5,      [5.95, 6.65, 7.85,13.25,15.45,17.65,19.85,22.55]],
-  [1,        [6.05, 6.75, 7.95,13.85,16.15,18.45,20.75,23.65]],
-  [1.5,      [6.15, 6.85, 8.05,14.15,16.45,18.85,21.15,24.65]],
-  [2,        [6.25, 6.95, 8.15,14.45,16.85,19.25,21.65,24.65]],
-  [3,        [6.35, 7.95, 8.55,15.75,18.35,21.05,23.65,26.25]],
-  [4,        [6.45, 8.15, 8.95,17.05,19.85,22.65,25.55,28.35]],
-  [5,        [6.55, 8.35, 9.75,18.45,21.55,24.65,27.75,30.75]],
-  [6,        [6.65, 8.55, 9.95,25.45,28.55,32.65,35.75,39.75]],
-  [7,        [6.75, 8.75,10.15,27.05,31.05,36.05,40.05,44.05]],
-  [8,        [6.85, 8.95,10.35,28.85,33.65,38.45,43.25,48.05]],
-  [9,        [6.95, 9.15,10.55,29.65,34.55,39.55,44.45,49.35]],
-  [11,       [7.05, 9.55,10.95,41.25,48.05,54.95,61.75,68.65]],
-  [13,       [7.15, 9.95,11.35,42.15,49.25,56.25,63.25,70.25]],
-  [15,       [7.25,10.15,11.55,45.05,52.45,59.95,67.45,74.95]],
-  [17,       [7.35,10.35,11.75,48.55,56.05,63.55,70.75,78.65]],
-  [20,       [7.45,10.55,11.95,54.75,63.85,72.95,82.05,91.15]],
-  [25,       [7.65,10.95,12.15,64.05,75.05,84.75,95.35,105.95]],
-  [30,       [7.75,11.15,12.35,65.95,75.45,85.55,96.25,106.95]],
-  [40,       [7.85,11.35,12.55,67.75,78.95,88.95,99.15,107.05]],
-  [50,       [7.95,11.55,12.75,70.25,81.05,92.05,102.55,110.75]],
-  [60,       [8.05,11.75,12.95,74.95,86.45,98.15,109.35,118.15]],
-  [70,       [8.15,11.95,13.15,80.25,92.95,105.05,117.15,126.55]],
-  [80,       [8.25,12.15,13.35,83.95,97.05,109.85,122.45,132.25]],
-  [90,       [8.35,12.35,13.55,93.25,107.45,122.05,136.05,146.95]],
-  [100,      [8.45,12.55,13.75,106.55,123.95,139.55,155.55,167.95]],
-  [125,      [8.55,12.75,13.95,119.25,138.05,156.05,173.95,187.95]],
-  [150,      [8.65,12.75,14.15,126.55,146.15,165.65,184.65,199.45]],
-  [Infinity, [8.75,12.95,14.35,166.15,192.45,217.55,242.55,261.95]],
+/* ══ FREIGHT TABLE ══ */
+const FRETE_COLS=[0,19,49,79,100,120,150,200];
+const FRETE_COL_LABELS=['R$ 0–18,99','R$ 19–48,99','R$ 49–78,99','R$ 79–99,99','R$ 100–119,99','R$ 120–149,99','R$ 150–199,99','R$ 200+'];
+const FRETE_TABLE=[
+  [0.3,  [5.65,6.55,7.75,12.35,14.35,16.45,18.45,20.95]],
+  [0.5,  [5.95,6.65,7.85,13.25,15.45,17.65,19.85,22.55]],
+  [1,    [6.05,6.75,7.95,13.85,16.15,18.45,20.75,23.65]],
+  [1.5,  [6.15,6.85,8.05,14.15,16.45,18.85,21.15,24.65]],
+  [2,    [6.25,6.95,8.15,14.45,16.85,19.25,21.65,24.65]],
+  [3,    [6.35,7.95,8.55,15.75,18.35,21.05,23.65,26.25]],
+  [4,    [6.45,8.15,8.95,17.05,19.85,22.65,25.55,28.35]],
+  [5,    [6.55,8.35,9.75,18.45,21.55,24.65,27.75,30.75]],
+  [6,    [6.65,8.55,9.95,25.45,28.55,32.65,35.75,39.75]],
+  [7,    [6.75,8.75,10.15,27.05,31.05,36.05,40.05,44.05]],
+  [8,    [6.85,8.95,10.35,28.85,33.65,38.45,43.25,48.05]],
+  [9,    [6.95,9.15,10.55,29.65,34.55,39.55,44.45,49.35]],
+  [11,   [7.05,9.55,10.95,41.25,48.05,54.95,61.75,68.65]],
+  [13,   [7.15,9.95,11.35,42.15,49.25,56.25,63.25,70.25]],
+  [15,   [7.25,10.15,11.55,45.05,52.45,59.95,67.45,74.95]],
+  [17,   [7.35,10.35,11.75,48.55,56.05,63.55,70.75,78.65]],
+  [20,   [7.45,10.55,11.95,54.75,63.85,72.95,82.05,91.15]],
+  [25,   [7.65,10.95,12.15,64.05,75.05,84.75,95.35,105.95]],
+  [30,   [7.75,11.15,12.35,65.95,75.45,85.55,96.25,106.95]],
+  [40,   [7.85,11.35,12.55,67.75,78.95,88.95,99.15,107.05]],
+  [50,   [7.95,11.55,12.75,70.25,81.05,92.05,102.55,110.75]],
+  [60,   [8.05,11.75,12.95,74.95,86.45,98.15,109.35,118.15]],
+  [70,   [8.15,11.95,13.15,80.25,92.95,105.05,117.15,126.55]],
+  [80,   [8.25,12.15,13.35,83.95,97.05,109.85,122.45,132.25]],
+  [90,   [8.35,12.35,13.55,93.25,107.45,122.05,136.05,146.95]],
+  [100,  [8.45,12.55,13.75,106.55,123.95,139.55,155.55,167.95]],
+  [125,  [8.55,12.75,13.95,119.25,138.05,156.05,173.95,187.95]],
+  [150,  [8.65,12.75,14.15,126.55,146.15,165.65,184.65,199.45]],
+  [Infinity,[8.75,12.95,14.35,166.15,192.45,217.55,242.55,261.95]],
 ];
-const FRETE_MEDIA_DEFAULT = 15.20;
-
-function lookupFrete(pesoKg, listedVal) {
-  let colIdx = 0;
-  for (let i = FRETE_COLS.length - 1; i >= 0; i--) {
-    if (listedVal >= FRETE_COLS[i]) { colIdx = i; break; }
-  }
-  for (const [maxKg, vals] of FRETE_TABLE) {
-    if (pesoKg <= maxKg) return vals[colIdx];
-  }
-  return FRETE_TABLE[FRETE_TABLE.length - 1][1][colIdx];
+const FRETE_DEFAULT=15.20;
+function lookupFrete(kg,v){
+  let c=0;for(let i=FRETE_COLS.length-1;i>=0;i--){if(v>=FRETE_COLS[i]){c=i;break;}}
+  for(const[m,vals]of FRETE_TABLE){if(kg<=m)return vals[c];}
+  return FRETE_TABLE[FRETE_TABLE.length-1][1][c];
 }
 
-/* ── STATE ── */
-let listingType = 'classico';
-let freteType   = 'comprador';
-let comparison  = [];
-let idCounter   = 1;
-let CONFIG = { taxaClassico: 13.00, taxaPremium: 18.00 };
+/* ══ STATE ══ */
+let listingType='classico',freteType='comprador',comparison=[],idCounter=1;
+let CONFIG={taxaClassico:13,taxaPremium:18};
 
-/* ── HELPERS ── */
-function maskCurrency(el) {
-  const raw = el.value.replace(/\D/g, '');
-  if (!raw) { el.value = ''; return; }
-  el.value = (parseInt(raw, 10) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-function parseVal(str) {
-  if (!str && str !== 0) return 0;
-  return parseFloat(String(str).replace(/\./g, '').replace(',', '.')) || 0;
-}
-function fBRL(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
-function fPct(v) { return (v > 0 ? '+' : '') + v.toFixed(2).replace('.', ',') + '%'; }
+/* ══ HELPERS ══ */
+function maskCurrency(el){const r=el.value.replace(/\D/g,'');if(!r){el.value='';return;}el.value=(parseInt(r,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function parseVal(s){if(!s&&s!==0)return 0;return parseFloat(String(s).replace(/\./g,'').replace(',','.'))||0;}
+function fBRL(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function fPct(v){return(v>0?'+':'')+v.toFixed(2).replace('.',',')+'%';}
+function isMobile(){return window.innerWidth<=700;}
 
-/* ── FREIGHT RESOLVER ── */
-function resolveFreteVal(listed) {
-  const weightRaw = parseFloat(document.getElementById('weight').value);
-  const hasWeight = !isNaN(weightRaw) && weightRaw > 0;
-  return { freteVal: hasWeight ? lookupFrete(weightRaw, listed) : FRETE_MEDIA_DEFAULT, hasWeight, weightRaw: hasWeight ? weightRaw : null };
+/* ══ FREIGHT ══ */
+function resolveFreteVal(listed){
+  const w=parseFloat(document.getElementById('weight').value);
+  const has=!isNaN(w)&&w>0;
+  return{freteVal:has?lookupFrete(w,listed):FRETE_DEFAULT,hasWeight:has,weightRaw:has?w:null};
 }
 
-/* ── INPUT LISTENERS ── */
-['cost', 'listed'].forEach(id => {
-  const el = document.getElementById(id);
-  el.addEventListener('input', () => { maskCurrency(el); calculate(); });
-  el.addEventListener('keydown', e => {
-    if (e.key === 'Enter') (id === 'cost' ? document.getElementById('listed') : document.getElementById('weight')).focus();
-  });
+/* ══ INPUTS ══ */
+['cost','listed'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input',()=>{maskCurrency(el);calculate();});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter')(id==='cost'?document.getElementById('listed'):document.getElementById('weight')).focus();});
 });
-
-document.getElementById('weight').addEventListener('input', () => {
-  const w    = parseFloat(document.getElementById('weight').value);
-  const hint = document.getElementById('pesoHint');
-  hint.style.display = (!w || w <= 0) ? 'flex' : 'none';
+document.getElementById('weight').addEventListener('input',()=>{
+  const w=parseFloat(document.getElementById('weight').value);
+  document.getElementById('pesoHint').style.display=(!w||w<=0)?'flex':'none';
   calculate();
 });
-document.getElementById('weight').addEventListener('keydown', e => { if (e.key === 'Enter') addToComparison(); });
+document.getElementById('weight').addEventListener('keydown',e=>{if(e.key==='Enter')addToComparison();});
 
-/* ── TOGGLES ── */
-function setListing(type) {
-  listingType = type;
-  document.getElementById('btn-classico').classList.toggle('active', type === 'classico');
-  document.getElementById('btn-premium').classList.toggle('active',  type === 'premium');
-  calculate();
-}
-function setFrete(type) {
-  freteType = type;
-  document.getElementById('btn-comprador').classList.toggle('active', type === 'comprador');
-  document.getElementById('btn-vendedor').classList.toggle('active',  type === 'vendedor');
-  calculate();
-}
+/* ══ TOGGLES ══ */
+function setListing(t){listingType=t;document.getElementById('btn-classico').classList.toggle('active',t==='classico');document.getElementById('btn-premium').classList.toggle('active',t==='premium');calculate();}
+function setFrete(t){freteType=t;document.getElementById('btn-comprador').classList.toggle('active',t==='comprador');document.getElementById('btn-vendedor').classList.toggle('active',t==='vendedor');calculate();}
 
-/* ── CORE CALC ── */
-function deriveReceived(listed) {
-  const taxaPct       = listingType === 'premium' ? CONFIG.taxaPremium : CONFIG.taxaClassico;
-  const taxaVal       = listed * taxaPct / 100;
-  const { freteVal, hasWeight, weightRaw } = resolveFreteVal(listed);
-  const freteDeducted = freteType === 'vendedor' ? freteVal : 0;
-  return { taxaPct, taxaVal, freteVal, freteDeducted, hasWeight, weightRaw, received: listed - taxaVal - freteDeducted };
+/* ══ CALC ══ */
+function deriveReceived(listed){
+  const taxaPct=listingType==='premium'?CONFIG.taxaPremium:CONFIG.taxaClassico;
+  const taxaVal=listed*taxaPct/100;
+  const{freteVal,hasWeight,weightRaw}=resolveFreteVal(listed);
+  const freteDeducted=freteType==='vendedor'?freteVal:0;
+  return{taxaPct,taxaVal,freteVal,freteDeducted,hasWeight,weightRaw,received:listed-taxaVal-freteDeducted};
 }
 
-function calculate() {
-  const cost   = parseVal(document.getElementById('cost').value);
-  const listed = parseVal(document.getElementById('listed').value);
-
-  if (!cost && !listed) { showEmptyResults(); updatePreview(0, 0, 0, 0, false, null); return; }
-
-  const { taxaPct, taxaVal, freteVal, freteDeducted, hasWeight, weightRaw, received } = deriveReceived(listed);
-  updatePreview(listed, taxaVal, freteDeducted, received, hasWeight, weightRaw);
-
-  if (!cost || !listed) return;
-
-  const mlFee        = listed - received;
-  const mlFeePct     = listed > 0 ? (mlFee / listed) * 100 : 0;
-  const netProfit    = received - cost;
-  const profitMargin = listed > 0 ? (netProfit / listed) * 100 : 0;
-  const roi          = cost   > 0 ? (netProfit / cost)   * 100 : 0;
-  const markup       = cost   > 0 ? ((listed - cost) / cost) * 100 : 0;
-
-  renderResults({ cost, listed, received, taxaPct, taxaVal, freteVal, freteDeducted, hasWeight, weightRaw, mlFee, mlFeePct, netProfit, profitMargin, roi, markup });
+function calculate(){
+  const cost=parseVal(document.getElementById('cost').value);
+  const listed=parseVal(document.getElementById('listed').value);
+  if(!cost&&!listed){showEmptyResults();updatePreview(0,0,0,0,false,null);return;}
+  const d=deriveReceived(listed);
+  updatePreview(listed,d.taxaVal,d.freteDeducted,d.received,d.hasWeight,d.weightRaw);
+  if(!cost||!listed)return;
+  const mlFee=listed-d.received;
+  const mlFeePct=listed>0?(mlFee/listed)*100:0;
+  const netProfit=d.received-cost;
+  const profitMargin=listed>0?(netProfit/listed)*100:0;
+  const roi=cost>0?(netProfit/cost)*100:0;
+  const markup=cost>0?((listed-cost)/cost)*100:0;
+  renderResults({cost,listed,...d,mlFee,mlFeePct,netProfit,profitMargin,roi,markup});
 }
 
-function updatePreview(listed, taxaVal, freteDeducted, received, hasWeight, weightRaw) {
-  const none = listed === 0;
-  document.getElementById('prev-taxa').textContent = none ? '—' : fBRL(taxaVal);
-  if (freteType === 'vendedor') {
-    document.getElementById('prev-frete').textContent    = none ? '—' : fBRL(freteDeducted);
-    document.getElementById('prev-frete-src').textContent = none ? '' : (hasWeight ? `Tabela ML · ${weightRaw} kg` : 'Média tabela ML');
-  } else {
-    document.getElementById('prev-frete').textContent     = 'R$ 0,00';
-    document.getElementById('prev-frete-src').textContent = 'Pago pelo comprador';
+function updatePreview(listed,taxaVal,freteDeducted,received,hasWeight,weightRaw){
+  const none=listed===0;
+  document.getElementById('prev-taxa').textContent=none?'—':fBRL(taxaVal);
+  if(freteType==='vendedor'){
+    document.getElementById('prev-frete').textContent=none?'—':fBRL(freteDeducted);
+    document.getElementById('prev-frete-src').textContent=none?'':(hasWeight?`Tabela ML · ${weightRaw} kg`:'Média tabela ML');
+  }else{
+    document.getElementById('prev-frete').textContent='R$ 0,00';
+    document.getElementById('prev-frete-src').textContent='Pago pelo comprador';
   }
-  document.getElementById('prev-liquido').textContent = none ? '—' : fBRL(received);
+  document.getElementById('prev-liquido').textContent=none?'—':fBRL(received);
 }
 
-/* ── RENDER RESULTS ── */
-function showEmptyResults() {
-  document.getElementById('resultsBody').innerHTML = `
+function showEmptyResults(){
+  document.getElementById('resultsBody').innerHTML=`
     <div class="empty">
       <div class="empty-icon"><i class="fas fa-chart-pie"></i></div>
       <h3>Aguardando dados</h3>
       <p>Preencha o custo e o valor<br>anunciado para ver os indicadores</p>
-    </div>`;
-}
+    </div>`;}
 
-function renderResults(d) {
-  const clamp  = Math.max(-50, Math.min(50, d.profitMargin));
-  const barPct = ((clamp + 50) / 100) * 100;
-  const hColor = d.profitMargin < 0 ? 'var(--danger)' : d.profitMargin < 10 ? 'var(--warn)' : 'var(--success)';
-  const hText  = d.profitMargin < 0 ? 'Prejuízo' : d.profitMargin < 5 ? 'Margem crítica' : d.profitMargin < 15 ? 'Margem regular' : 'Margem saudável';
-  const pC     = v => v >= 0 ? 'positive' : 'negative';
-
-  const freteInfo = freteType === 'vendedor'
-    ? `${fBRL(d.freteDeducted)} ${d.hasWeight ? `(${d.weightRaw} kg)` : '(média)'}`
-    : 'Comprador paga';
-
-  document.getElementById('resultsBody').innerHTML = `
+function renderResults(d){
+  const clamp=Math.max(-50,Math.min(50,d.profitMargin));
+  const barPct=((clamp+50)/100)*100;
+  const hColor=d.profitMargin<0?'var(--danger)':d.profitMargin<10?'var(--warn)':'var(--success)';
+  const hText=d.profitMargin<0?'Prejuízo':d.profitMargin<5?'Margem crítica':d.profitMargin<15?'Margem regular':'Margem saudável';
+  const pC=v=>v>=0?'positive':'negative';
+  const freteInfo=freteType==='vendedor'?`${fBRL(d.freteDeducted)} ${d.hasWeight?`(${d.weightRaw} kg)`:'(média)'}`:'Comprador paga';
+  document.getElementById('resultsBody').innerHTML=`
     <div class="fade-up">
       <div class="health-bar-wrap">
         <div class="health-bar-labels"><span>Prejuízo</span><span>Rentabilidade</span><span>Saudável</span></div>
@@ -644,87 +657,68 @@ function renderResults(d) {
       </div>
       <div class="divider"></div>
       <div class="metric-grid">
-        <div class="metric">
-          <div class="metric-label"><i class="fas fa-receipt"></i> Comissão ML</div>
-          <div class="metric-value">${fBRL(d.taxaVal)}</div>
-          <div class="metric-sub">${d.taxaPct.toFixed(1)}% · ${listingType === 'premium' ? 'Premium' : 'Clássico'}</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label"><i class="fas fa-truck"></i> Frete</div>
-          <div class="metric-value" style="font-size:.95rem">${freteInfo}</div>
-          <div class="metric-sub">${freteType === 'vendedor' ? (d.hasWeight ? 'Tabela ML · peso/valor' : 'Média tabela ML') : 'Pago pelo comprador'}</div>
-        </div>
-        <div class="metric ${pC(d.netProfit)}">
-          <div class="metric-label"><i class="fas fa-${d.netProfit>=0?'arrow-trend-up':'arrow-trend-down'}"></i> Lucro Líquido</div>
-          <div class="metric-value">${fBRL(d.netProfit)}</div>
-          <div class="metric-sub">Por unidade vendida</div>
-        </div>
-        <div class="metric ${pC(d.profitMargin)}">
-          <div class="metric-label"><i class="fas fa-bullseye"></i> Margem</div>
-          <div class="metric-value">${d.profitMargin.toFixed(2).replace('.',',')}%</div>
-          <div class="metric-sub">Sobre valor anunciado</div>
-        </div>
-        <div class="metric ${pC(d.roi)}">
-          <div class="metric-label"><i class="fas fa-rotate"></i> ROI</div>
-          <div class="metric-value">${d.roi.toFixed(2).replace('.',',')}%</div>
-          <div class="metric-sub">Retorno s/ investimento</div>
-        </div>
-        <div class="metric ${pC(d.markup)}">
-          <div class="metric-label"><i class="fas fa-layer-group"></i> Markup</div>
-          <div class="metric-value">${d.markup.toFixed(2).replace('.',',')}%</div>
-          <div class="metric-sub">Sobre o custo</div>
-        </div>
+        <div class="metric"><div class="metric-label"><i class="fas fa-receipt"></i> Comissão ML</div><div class="metric-value">${fBRL(d.taxaVal)}</div><div class="metric-sub">${d.taxaPct.toFixed(1)}% · ${listingType==='premium'?'Premium':'Clássico'}</div></div>
+        <div class="metric"><div class="metric-label"><i class="fas fa-truck"></i> Frete</div><div class="metric-value" style="font-size:.9rem">${freteInfo}</div><div class="metric-sub">${freteType==='vendedor'?(d.hasWeight?'Tabela ML · peso/valor':'Média tabela ML'):'Pago pelo comprador'}</div></div>
+        <div class="metric ${pC(d.netProfit)}"><div class="metric-label"><i class="fas fa-${d.netProfit>=0?'arrow-trend-up':'arrow-trend-down'}"></i> Lucro Líquido</div><div class="metric-value">${fBRL(d.netProfit)}</div><div class="metric-sub">Por unidade vendida</div></div>
+        <div class="metric ${pC(d.profitMargin)}"><div class="metric-label"><i class="fas fa-bullseye"></i> Margem</div><div class="metric-value">${d.profitMargin.toFixed(2).replace('.',',')}%</div><div class="metric-sub">Sobre valor anunciado</div></div>
+        <div class="metric ${pC(d.roi)}"><div class="metric-label"><i class="fas fa-rotate"></i> ROI</div><div class="metric-value">${d.roi.toFixed(2).replace('.',',')}%</div><div class="metric-sub">Retorno s/ investimento</div></div>
+        <div class="metric ${pC(d.markup)}"><div class="metric-label"><i class="fas fa-layer-group"></i> Markup</div><div class="metric-value">${d.markup.toFixed(2).replace('.',',')}%</div><div class="metric-sub">Sobre o custo</div></div>
       </div>
-    </div>`;
-}
+    </div>`;}
 
-/* ── ADD TO COMPARISON ── */
-function addToComparison() {
-  const cost   = parseVal(document.getElementById('cost').value);
-  const listed = parseVal(document.getElementById('listed').value);
-  let hasError = false;
-  ['cost','listed'].forEach(id => {
-    if (!parseVal(document.getElementById(id).value)) {
-      document.getElementById(id).classList.add('error','shake');
-      hasError = true;
-      setTimeout(() => document.getElementById(id).classList.remove('error','shake'), 900);
+/* ══ COMPARISON ══ */
+function addToComparison(){
+  const cost=parseVal(document.getElementById('cost').value);
+  const listed=parseVal(document.getElementById('listed').value);
+  let hasError=false;
+  ['cost','listed'].forEach(id=>{
+    if(!parseVal(document.getElementById(id).value)){
+      document.getElementById(id).classList.add('error','shake');hasError=true;
+      setTimeout(()=>document.getElementById(id).classList.remove('error','shake'),900);
     }
   });
-  if (hasError) { showToast('Preencha o custo e o valor anunciado.', true); return; }
-
-  const name = document.getElementById('productName').value.trim() || `Produto ${idCounter}`;
-  const { taxaPct, taxaVal, freteVal, freteDeducted, hasWeight, weightRaw, received } = deriveReceived(listed);
-  const mlFee        = listed - received;
-  const mlFeePct     = listed > 0 ? (mlFee / listed) * 100 : 0;
-  const netProfit    = received - cost;
-  const profitMargin = listed > 0 ? (netProfit / listed) * 100 : 0;
-  const roi          = cost   > 0 ? (netProfit / cost)   * 100 : 0;
-  const markup       = cost   > 0 ? ((listed - cost) / cost) * 100 : 0;
-
-  comparison.push({ id: idCounter++, name, cost, listed, received, taxaPct, taxaVal, freteVal, freteDeducted, hasWeight, weightRaw, listingType, freteType, mlFee, mlFeePct, netProfit, profitMargin, roi, markup });
+  if(hasError){showToast('Preencha o custo e o valor anunciado.',true);return;}
+  const name=document.getElementById('productName').value.trim()||`Produto ${idCounter}`;
+  const d=deriveReceived(listed);
+  const mlFee=listed-d.received;
+  const mlFeePct=listed>0?(mlFee/listed)*100:0;
+  const netProfit=d.received-cost;
+  const profitMargin=listed>0?(netProfit/listed)*100:0;
+  const roi=cost>0?(netProfit/cost)*100:0;
+  const markup=cost>0?((listed-cost)/cost)*100:0;
+  comparison.push({id:idCounter++,name,cost,listed,...d,listingType,freteType,mlFee,mlFeePct,netProfit,profitMargin,roi,markup});
   renderComparison();
-  showToast(`<i class="fas fa-check-circle"></i> "${name}" adicionado à comparação.`);
+  showToast(`<i class="fas fa-check-circle"></i> "${name}" adicionado.`);
 }
 
-function removeItem(id) {
-  comparison = comparison.filter(c => c.id !== id);
-  renderComparison();
+function removeItem(id){comparison=comparison.filter(c=>c.id!==id);renderComparison();}
+
+function clearForm(){
+  ['cost','listed'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('productName').value='';
+  document.getElementById('weight').value='';
+  document.getElementById('pesoHint').style.display='flex';
+  updatePreview(0,0,0,0,false,null);showEmptyResults();
 }
 
-function clearForm() {
-  ['cost','listed'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('productName').value = '';
-  document.getElementById('weight').value = '';
-  document.getElementById('pesoHint').style.display = 'flex';
-  updatePreview(0,0,0,0,false,null);
-  showEmptyResults();
+/* ── Chips helper ── */
+function makeChips(item){
+  const lC=item.listingType==='premium'
+    ?`<span class="chip chip-premium"><i class="fas fa-star"></i> Premium</span>`
+    :`<span class="chip chip-classico"><i class="fas fa-tag"></i> Clássico</span>`;
+  const fC=item.freteType==='vendedor'
+    ?`<span class="chip chip-vendedor"><i class="fas fa-store"></i> Vendedor</span>`
+    :`<span class="chip chip-comprador"><i class="fas fa-user"></i> Comprador</span>`;
+  const pC2=item.hasWeight
+    ?`<span class="chip chip-peso"><i class="fas fa-weight-hanging"></i> ${item.weightRaw} kg</span>`
+    :`<span class="chip chip-peso"><i class="fas fa-weight-hanging"></i> ~média</span>`;
+  return lC+fC+pC2;
 }
 
-/* ── RENDER COMPARISON ── */
-function renderComparison() {
-  document.getElementById('compCount').textContent = comparison.length;
-  if (!comparison.length) {
-    document.getElementById('compArea').innerHTML = `
+function renderComparison(){
+  document.getElementById('compCount').textContent=comparison.length;
+  if(!comparison.length){
+    document.getElementById('compArea').innerHTML=`
       <div class="empty">
         <div class="empty-icon"><i class="fas fa-layer-group"></i></div>
         <h3>Nenhum produto adicionado</h3>
@@ -733,128 +727,185 @@ function renderComparison() {
     return;
   }
 
-  const rows = comparison.map(item => {
-    const pC = v => v >= 0 ? 'pos' : 'neg';
-    const lC = item.listingType === 'premium'
-      ? `<span class="chip chip-premium"><i class="fas fa-star"></i> Premium</span>`
-      : `<span class="chip chip-classico"><i class="fas fa-tag"></i> Clássico</span>`;
-    const fC = item.freteType === 'vendedor'
-      ? `<span class="chip chip-vendedor"><i class="fas fa-store"></i> Vendedor</span>`
-      : `<span class="chip chip-comprador"><i class="fas fa-user"></i> Comprador</span>`;
-    const pC2 = item.hasWeight
-      ? `<span class="chip chip-peso"><i class="fas fa-weight-hanging"></i> ${item.weightRaw} kg</span>`
-      : `<span class="chip chip-peso"><i class="fas fa-weight-hanging"></i> ~média</span>`;
-    return `
-      <tr class="fade-up">
-        <td>
-          <div class="prod-name">${esc(item.name)}</div>
-          <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:4px">${lC}${fC}${pC2}</div>
-        </td>
+  if(isMobile()){
+    /* ── CARD VIEW (mobile) ── */
+    const cards=comparison.map(item=>{
+      const pC=v=>v>=0?'pos':'neg';
+      return`<div class="comp-card fade-up">
+        <div class="comp-card-head">
+          <span class="prod-name" style="color:#fff">${esc(item.name)}</span>
+          <button class="del-btn" onclick="removeItem(${item.id})" title="Remover"><i class="fas fa-trash-alt"></i></button>
+        </div>
+        <div class="comp-card-chips">${makeChips(item)}</div>
+        <div class="comp-card-body">
+          <div class="comp-field"><span class="comp-field-label">Custo</span><span class="comp-field-value">${fBRL(item.cost)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Anunciado</span><span class="comp-field-value">${fBRL(item.listed)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Líquido</span><span class="comp-field-value">${fBRL(item.received)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Frete</span><span class="comp-field-value">${fBRL(item.freteDeducted>0?item.freteDeducted:0)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Lucro</span><span class="comp-field-value ${pC(item.netProfit)}">${fBRL(item.netProfit)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Margem</span><span class="comp-field-value ${pC(item.profitMargin)}">${fPct(item.profitMargin)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">ROI</span><span class="comp-field-value ${pC(item.roi)}">${fPct(item.roi)}</span></div>
+          <div class="comp-field"><span class="comp-field-label">Markup</span><span class="comp-field-value">${item.markup.toFixed(2).replace('.',',')}%</span></div>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('compArea').innerHTML=`<div class="comp-cards">${cards}</div>`;
+  }else{
+    /* ── TABLE VIEW (desktop/tablet) ── */
+    const rows=comparison.map(item=>{
+      const pC=v=>v>=0?'pos':'neg';
+      return`<tr class="fade-up">
+        <td><div class="prod-name">${esc(item.name)}</div><div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:4px">${makeChips(item)}</div></td>
         <td class="mono">${fBRL(item.cost)}</td>
         <td class="mono">${fBRL(item.listed)}</td>
         <td class="mono">${fBRL(item.received)}</td>
-        <td class="mono">${fBRL(item.freteDeducted > 0 ? item.freteDeducted : 0)}</td>
-        <td class="mono">${fBRL(item.mlFee)}<br><small style="color:var(--text-3)">${item.mlFeePct.toFixed(1).replace('.',',')}%</small></td>
+        <td class="mono">${fBRL(item.freteDeducted>0?item.freteDeducted:0)}</td>
+        <td class="mono">${fBRL(item.mlFee)}<br><small style="color:var(--t3)">${item.mlFeePct.toFixed(1).replace('.',',')}%</small></td>
         <td class="${pC(item.netProfit)}">${fBRL(item.netProfit)}</td>
         <td class="${pC(item.profitMargin)}">${fPct(item.profitMargin)}</td>
         <td class="${pC(item.roi)}">${fPct(item.roi)}</td>
         <td class="mono">${item.markup.toFixed(2).replace('.',',')}%</td>
         <td><button class="del-btn" onclick="removeItem(${item.id})" title="Remover"><i class="fas fa-trash-alt"></i></button></td>
       </tr>`;
-  }).join('');
-
-  document.getElementById('compArea').innerHTML = `
-    <div class="comp-scroll fade-up">
-      <table class="comp-table">
-        <thead>
-          <tr>
+    }).join('');
+    document.getElementById('compArea').innerHTML=`
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead><tr>
             <th style="text-align:left">Produto</th>
             <th>Custo</th><th>Anunciado</th><th>Líquido</th>
             <th>Frete</th><th>Total ML</th>
             <th>Lucro</th><th>Margem</th><th>ROI</th><th>Markup</th><th></th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
 }
 
-/* ── SETTINGS MODAL ── */
-function openSettings() {
-  document.getElementById('cfg-classico').value = CONFIG.taxaClassico.toFixed(1);
-  document.getElementById('cfg-premium').value  = CONFIG.taxaPremium.toFixed(1);
+// Re-render on resize (table ↔ cards switch)
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(comparison.length)renderComparison();},200);
+});
+
+/* ══ SETTINGS MODAL ══ */
+function openSettings(){
+  document.getElementById('cfg-classico').value=CONFIG.taxaClassico.toFixed(1);
+  document.getElementById('cfg-premium').value=CONFIG.taxaPremium.toFixed(1);
   renderFretePreviewGrid();
   document.getElementById('modalBackdrop').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
-function closeSettings() {
-  document.getElementById('modalBackdrop').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function backdropClick(e) {
-  if (e.target === document.getElementById('modalBackdrop')) closeSettings();
-}
-function saveSettings() {
-  const nc = parseFloat(document.getElementById('cfg-classico').value);
-  const np = parseFloat(document.getElementById('cfg-premium').value);
-  if (isNaN(nc) || isNaN(np)) { showToast('Valores inválidos.', true); return; }
-  CONFIG.taxaClassico = nc;
-  CONFIG.taxaPremium  = np;
-  closeSettings();
-  calculate();
+function closeSettings(){document.getElementById('modalBackdrop').classList.remove('open');document.body.style.overflow='';}
+function backdropClick(e){if(e.target===document.getElementById('modalBackdrop'))closeSettings();}
+function saveSettings(){
+  const nc=parseFloat(document.getElementById('cfg-classico').value);
+  const np=parseFloat(document.getElementById('cfg-premium').value);
+  if(isNaN(nc)||isNaN(np)){showToast('Valores inválidos.',true);return;}
+  CONFIG.taxaClassico=nc;CONFIG.taxaPremium=np;
+  closeSettings();calculate();
   showToast('<i class="fas fa-check-circle"></i> Configurações salvas!');
 }
 
-function renderFretePreviewGrid() {
-  const listed    = parseVal(document.getElementById('listed').value);
-  const weightRaw = parseFloat(document.getElementById('weight').value);
-  const hasW      = !isNaN(weightRaw) && weightRaw > 0;
-  let activeCol   = 0;
-  for (let i = FRETE_COLS.length - 1; i >= 0; i--) { if (listed >= FRETE_COLS[i]) { activeCol = i; break; } }
-
-  const samples       = [0.3, 1, 5, 10];
-  const sampleLabels  = ['≤ 0,3 kg', '≤ 1 kg', '≤ 5 kg', '≤ 11 kg'];
-
-  let html = `<div style="font-size:.7rem;color:var(--text-3);margin-bottom:7px;font-weight:600">
-    Coluna ativa: <strong style="color:var(--blue)">${FRETE_COL_LABELS[activeCol]}</strong>${listed > 0 ? ` · ${fBRL(listed)}` : ''}
-  </div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">`;
-
-  samples.forEach((w, i) => {
-    const val    = lookupFrete(w, listed);
-    const active = hasW && weightRaw <= w;
-    html += `<div class="frete-info-cell${active ? ' active' : ''}">
-      <div class="fci-label">${sampleLabels[i]}</div>
-      <div class="fci-value">${fBRL(val)}</div>
-    </div>`;
-  });
-
-  html += '</div>';
-  html += hasW
-    ? `<div style="margin-top:8px;font-size:.7rem;font-weight:700;text-align:center;color:var(--blue)">
-        <i class="fas fa-check-circle" style="color:var(--success)"></i>
-        Frete para ${weightRaw} kg${listed > 0 ? ` / ${fBRL(listed)}` : ''}: <strong>${fBRL(lookupFrete(weightRaw, listed))}</strong>
-       </div>`
-    : `<div style="margin-top:8px;font-size:.7rem;color:var(--text-3);text-align:center">
-        <i class="fas fa-info-circle" style="color:var(--warn)"></i> Usando média: <strong style="color:var(--text-2)">R$ 15,20</strong>
-       </div>`;
-
-  document.getElementById('fretePreviewGrid').innerHTML = html;
+function renderFretePreviewGrid(){
+  const listed=parseVal(document.getElementById('listed').value);
+  const wr=parseFloat(document.getElementById('weight').value);
+  const hasW=!isNaN(wr)&&wr>0;
+  let activeCol=0;
+  for(let i=FRETE_COLS.length-1;i>=0;i--){if(listed>=FRETE_COLS[i]){activeCol=i;break;}}
+  const samples=[0.3,1,5,10],sampleLabels=['≤0,3kg','≤1kg','≤5kg','≤11kg'];
+  let html=`<div style="font-size:.68rem;color:var(--t3);margin-bottom:7px;font-weight:600">Coluna ativa: <strong style="color:var(--blue)">${FRETE_COL_LABELS[activeCol]}</strong>${listed>0?` · ${fBRL(listed)}`:''}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">`;
+  samples.forEach((w,i)=>{const val=lookupFrete(w,listed);const act=hasW&&wr<=w;html+=`<div class="frete-info-cell${act?' active':''}"><div class="fci-label">${sampleLabels[i]}</div><div class="fci-value">${fBRL(val)}</div></div>`;});
+  html+='</div>';
+  html+=hasW?`<div style="margin-top:8px;font-size:.68rem;font-weight:700;text-align:center;color:var(--blue)"><i class="fas fa-check-circle" style="color:var(--success)"></i> Frete para ${wr}kg${listed>0?` / ${fBRL(listed)}`:''}: <strong>${fBRL(lookupFrete(wr,listed))}</strong></div>`
+             :`<div style="margin-top:8px;font-size:.68rem;color:var(--t3);text-align:center"><i class="fas fa-info-circle" style="color:var(--warn)"></i> Usando média: <strong style="color:var(--t2)">R$ 15,20</strong></div>`;
+  document.getElementById('fretePreviewGrid').innerHTML=html;
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+/* ══ BASIC CALCULATOR ══ */
+let bc={current:'',prev:'',op:null,justEq:false,expr:''};
 
-/* ── TOAST ── */
-function showToast(msg, isError = false) {
-  const t = document.createElement('div');
-  t.className = 'toast' + (isError ? ' error' : '');
-  t.innerHTML = msg;
+function bcUpdateDisplay(){
+  const mainEl=document.getElementById('bc-main');
+  const exprEl=document.getElementById('bc-expr');
+  const v=bc.current!==''?bc.current:(bc.prev!==''?bc.prev:'0');
+  mainEl.textContent=v;
+  mainEl.className='bcalc-main';
+  if(v.length>10)mainEl.classList.add('small');
+  exprEl.textContent=bc.expr||'\u00a0';
+}
+
+function bcNum(n){
+  if(bc.justEq){bc.current='';bc.prev='';bc.op=null;bc.expr='';bc.justEq=false;}
+  if(bc.current==='0'&&n!=='.')bc.current='';
+  bc.current+=n;bcUpdateDisplay();
+}
+function bcDot(){
+  if(bc.justEq){bc.current='0';bc.justEq=false;}
+  if(!bc.current)bc.current='0';
+  if(bc.current.includes('.'))return;
+  bc.current+='.';bcUpdateDisplay();
+}
+function bcOp(operator){
+  if(bc.current===''&&bc.prev==='')return;
+  if(bc.current!==''&&bc.prev!==''&&bc.op){
+    const res=bcCompute(parseFloat(bc.prev.replace(',','.')),parseFloat(bc.current.replace(',','.')),bc.op);
+    bc.prev=String(res);bc.current='';bc.expr=bcFmt(res)+' '+operator+' ';
+  }else{
+    if(bc.current!=='')bc.prev=bc.current;
+    bc.expr=bcFmt(parseFloat(bc.prev.replace(',','.')))+' '+operator+' ';bc.current='';
+  }
+  bc.op=operator;bc.justEq=false;bcUpdateDisplay();
+}
+function bcPercent(){
+  if(bc.current==='')return;
+  const val=parseFloat(bc.current.replace(',','.'));
+  const base=bc.prev!==''?parseFloat(bc.prev.replace(',','.')):100;
+  bc.current=bcFmt(bc.op?(base*val/100):val/100);bcUpdateDisplay();
+}
+function bcEquals(){
+  if(!bc.op||bc.prev===''||bc.current==='')return;
+  const a=parseFloat(bc.prev.replace(',','.')),b=parseFloat(bc.current.replace(',','.'));
+  const res=bcCompute(a,b,bc.op);
+  bc.expr=bcFmt(a)+' '+bc.op+' '+bcFmt(b)+' =';
+  if(res===null||!isFinite(res)){
+    document.getElementById('bc-main').textContent='Erro';
+    document.getElementById('bc-main').className='bcalc-main error-disp';
+    document.getElementById('bc-expr').textContent=bc.expr;
+    bc={current:'',prev:'',op:null,justEq:true,expr:bc.expr};return;
+  }
+  bc.current=bcFmt(res);bc.prev='';bc.op=null;bc.justEq=true;bcUpdateDisplay();
+}
+function bcCompute(a,b,op){switch(op){case'+':return a+b;case'−':return a-b;case'×':return a*b;case'÷':return b===0?null:a/b;}return null;}
+function bcFmt(n){if(n===null||!isFinite(n))return'Erro';return parseFloat(n.toPrecision(10)).toString().replace('.',',');}
+function bcClear(){bc={current:'',prev:'',op:null,justEq:false,expr:''};bcUpdateDisplay();}
+function bcBack(){if(bc.justEq){bcClear();return;}bc.current=bc.current.slice(0,-1);bcUpdateDisplay();}
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('modalBackdrop').classList.contains('open')){if(e.key==='Escape')closeSettings();return;}
+  if(document.activeElement?.tagName==='INPUT')return;
+  switch(e.key){
+    case'0':case'1':case'2':case'3':case'4':case'5':case'6':case'7':case'8':case'9':bcNum(e.key);break;
+    case'.':case',':bcDot();break;
+    case'+':bcOp('+');break;case'-':bcOp('−');break;case'*':bcOp('×');break;
+    case'/':e.preventDefault();bcOp('÷');break;
+    case'%':bcPercent();break;
+    case'Enter':case'=':bcEquals();break;
+    case'Backspace':bcBack();break;
+    case'Escape':bcClear();break;
+  }
+});
+
+/* ══ TOAST ══ */
+function showToast(msg,isError=false){
+  const t=document.createElement('div');
+  t.className='toast'+(isError?' error':'');t.innerHTML=msg;
   document.body.appendChild(t);
-  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 2800);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},2600);
 }
-
-function esc(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
 </body>
 </html>
